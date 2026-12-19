@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G&D PARKING</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 45%),
+                 radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.07), transparent 45%),
+                 #090d16;
+      --surface: #111827;
+      --surface-2: #192234;
+      --surface-3: #222e46;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-text: #090d16;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.35);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.35);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 22px 18px 40px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .num-align {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(180deg, rgba(25, 34, 52, 0.92), rgba(17, 24, 39, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand span.badge {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    /* Buttons */
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    button:hover {
+      background: var(--surface-3);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), #e08e0b);
+      color: var(--accent-text);
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+    }
+
+    button.primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+    }
+
+    button.success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+    }
+
+    button.success:hover {
+      background: linear-gradient(135deg, #34d399, #10b981);
+    }
+
+    button.danger {
+      background: var(--red-bg);
+      color: #fca5a5;
+      border-color: var(--red-border);
+    }
+
+    button.danger:hover {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    button.info {
+      background: var(--blue-bg);
+      color: #93c5fd;
+      border-color: var(--blue-border);
+    }
+
+    button.info:hover {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    button.sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Gate Check Bar */
+    .gate-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .gate-bar label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .gate-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .gate-bar input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .gate-result {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      min-width: 270px;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .gate-result.allow {
+      background: var(--green-bg);
+      color: #34d399;
+      border-color: var(--green-border);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.14);
+    }
+
+    .gate-result.deny {
+      background: var(--red-bg);
+      color: #f87171;
+      border-color: var(--red-border);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.14);
+    }
+
+    /* KPIs */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      width: 100%;
+      display: block;
+      transform: none;
+    }
+
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border-strong);
+    }
+
+    .kpi.kpi-total::before {
+      background: linear-gradient(90deg, var(--accent), #fbbf24);
+      height: 4px;
+    }
+
+    .kpi.kpi-active::before {
+      background: linear-gradient(90deg, var(--green), #34d399);
+      height: 4px;
+    }
+
+    .kpi.kpi-alert::before {
+      background: linear-gradient(90deg, var(--red), #f87171);
+      height: 4px;
+    }
+
+    button.kpi-btn {
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    button.kpi-btn.kpi-total:hover {
+      background: var(--surface-2);
+      border-color: rgba(245, 158, 11, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.14);
+    }
+
+    button.kpi-btn.kpi-active:hover {
+      background: var(--surface-2);
+      border-color: var(--green-border);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.14);
+    }
+
+    button.kpi-btn.kpi-alert:hover {
+      background: var(--surface-2);
+      border-color: var(--red-border);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(239, 68, 68, 0.14);
+    }
+
+    button.kpi-btn.kpi-total.selected {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), var(--surface));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25), var(--shadow);
+    }
+
+    button.kpi-btn.kpi-active.selected {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), var(--surface));
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), var(--shadow);
+    }
+
+    button.kpi-btn.kpi-alert.selected {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.14), var(--surface));
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25), var(--shadow);
+    }
+
+    .kpi .title {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi .val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Card & Table */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .filters button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .filters button:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: transparent;
+    }
+
+    .filters button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    .search-box {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      min-width: 245px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead tr {
+      background: rgba(25, 34, 52, 0.85);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background-color 0.14s ease;
+    }
+
+    tbody tr:hover td {
+      background: rgba(34, 46, 70, 0.65);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Status & Payment Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .pill.active {
+      background: var(--green-bg);
+      color: #34d399;
+      border: 1px solid var(--green-border);
+    }
+
+    .pill.expired {
+      background: var(--red-bg);
+      color: #f87171;
+      border: 1px solid var(--red-border);
+    }
+
+    .pill.paid {
+      background: var(--green-bg);
+      color: #34d399;
+      border: 1px solid var(--green-border);
+    }
+
+    .pill.unpaid {
+      background: var(--amber-bg);
+      color: #fbbf24;
+      border: 1px solid var(--amber-border);
+    }
+
+    .pill.partial {
+      background: var(--blue-bg);
+      color: #93c5fd;
+      border: 1px solid var(--blue-border);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 99999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 550px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal.wide {
+      max-width: 840px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 11px;
+    }
+
+    .plates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 4px;
+    }
+
+    .plates-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .quick-months {
+      display: flex;
+      gap: 7px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+
+    .quick-months button {
+      flex: 1;
+      justify-content: center;
+      font-size: 0.78rem;
+      padding: 7px 8px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Revenue Summary */
+    .rev-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .rev-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .rev-box .lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .rev-box .num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Customer Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .detail-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+
+    .detail-item .d-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .detail-item .d-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* History Section inside Details Modal */
+    .history-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .history-header h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-period {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .history-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .row-2, .row-3, .plates-grid, .details-grid, .rev-summary {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="brand-mark">GD</div>
+      <div>
+        <h1>G&D PARKING <span class="badge">LIVE</span></h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="addCustomerBtn" class="primary">+ Προσθήκη Πελάτη</button>
+      <button type="button" id="revenueBtn" class="info">Έσοδα</button>
+      <button type="button" id="exportBtn" class="success">Εξαγωγή Excel (CSV)</button>
+    </div>
+  </header>
+
+  <div class="gate-bar">
+    <label for="gateInput">Έλεγχος Εισόδου (Τηλέφωνο / Πινακίδα):</label>
+    <input type="text" id="gateInput" />
+    <div class="gate-result" id="gateResult">Αναμονή ελέγχου οχήματος...</div>
+  </div>
+
+  <div class="kpis">
+    <button type="button" class="kpi kpi-btn kpi-total" id="kpiTotalBtn" data-kpi-filter="all"><div class="title">Σύνολο Πελατών</div><div class="val" id="kpiTotal">0</div></button>
+    <button type="button" class="kpi kpi-btn kpi-active" id="kpiActiveBtn" data-kpi-filter="active"><div class="title">Ενεργοί</div><div class="val" id="kpiActive" style="color:var(--green)">0</div></button>
+    <button type="button" class="kpi kpi-btn kpi-alert" id="kpiAlertBtn" data-kpi-filter="expired"><div class="title">Έληξαν</div><div class="val" id="kpiAlert" style="color:var(--red)">0</div></button>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="filters" id="filterBtns">
+        <button type="button" data-filter="paid">Εξοφλημένοι</button>
+        <button type="button" data-filter="unpaid">Απλήρωτοι</button>
+      </div>
+      <input type="text" class="search-box" id="searchInput" />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ονοματεπώνυμο</th>
+            <th>Πινακίδα</th>
+            <th>Κατάσταση</th>
+            <th>Πληρωμή</th>
+            <th>Στοιχεία</th>
+          </tr>
+        </thead>
+        <tbody id="customersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Παράθυρο Στοιχείων Πελάτη -->
+<div class="modal-backdrop" id="detailsModal">
+  <div class="modal wide">
+    <div class="modal-header">
+      <h2 id="detailsTitle">Στοιχεία Πελάτη</h2>
+      <button type="button" class="close-btn" id="closeDetailsBtn">✕</button>
+    </div>
+
+    <div id="detailsContent" class="details-grid"></div>
+
+    <div class="history-section">
+      <div class="history-header">
+        <h3>Ιστορικό Μηνών & Πληρωμών</h3>
+        <button type="button" class="sm success" id="detAddHistoryMonthBtn">+ Νέος Μήνας</button>
+      </div>
+      <div id="detailsHistoryList" class="history-list"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="danger" id="detDeleteBtn">Διαγραφή</button>
+      <div style="display:flex; gap:8px; margin-left:auto;">
+        <button type="button" class="success" id="detRenewBtn">+1 Μήνας</button>
+        <button type="button" class="primary" id="detEditBtn">Επεξεργασία</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Παράθυρο Εσόδων -->
+<div class="modal-backdrop" id="revenueModal">
+  <div class="modal wide">
+    <div class="modal-header">
+      <h2>Έσοδα & Απλήρωτα</h2>
+      <button type="button" class="close-btn" id="closeRevenueBtn">✕</button>
+    </div>
+
+    <div class="rev-summary">
+      <div class="rev-box">
+        <div class="lbl">Έσοδα</div>
+        <div class="num" id="revModalPaid" style="color:var(--green)">0 €</div>
+      </div>
+      <div class="rev-box">
+        <div class="lbl">Απλήρωτα</div>
+        <div class="num" id="revModalUnpaid" style="color:var(--amber)">0 €</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Όνομα</th>
+            <th>Ποσό</th>
+            <th>Πληρωμή</th>
+          </tr>
+        </thead>
+        <tbody id="revenueBody"></tbody>
+      </table>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="primary" style="margin-left:auto;" id="closeRevenueFooterBtn">Κλείσιμο</button>
+    </div>
+  </div>
+</div>
+
+<!-- Παράθυρο Προσθήκης / Επεξεργασίας Πελάτη -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Προσθήκη Πελάτη</h2>
+      <button type="button" class="close-btn" id="closeEditBtn">✕</button>
+    </div>
+    <div id="customerForm">
+      <input type="hidden" id="editIndex" value="-1" />
+
+      <div class="form-group">
+        <label>Ονοματεπώνυμο Πελάτη</label>
+        <input type="text" id="fName" />
+      </div>
+
+      <div class="row-3">
+        <div class="form-group">
+          <label>Τύπος Οχήματος</label>
+          <select id="fType">
+            <option value="ΙΧ">ΙΧ</option>
+            <option value="SUV / Μεγάλο">SUV / Μεγάλο</option>
+            <option value="Βαν / Επαγγελματικό">Βαν / Επαγγελματικό</option>
+            <option value="Μοτοσυκλέτα">Μοτοσυκλέτα</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Αριθμός Οχημάτων</label>
+          <select id="fVehicles">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Τιμή / Μήνα (€)</label>
+          <input type="number" id="fPrice" value="60" min="0" step="5" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Τηλέφωνο</label>
+        <input type="text" id="fPhone" />
+      </div>
+
+      <div id="platesContainer" class="plates-grid single"></div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Ημερομηνία Έναρξης</label>
+          <input type="date" id="fStart" />
+        </div>
+        <div class="form-group">
+          <label>Μήνες Συνδρομής</label>
+          <input type="number" id="fMonths" value="1" min="1" step="1" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Ημερομηνία Λήξης Συνδρομής</label>
+          <input type="date" id="fExpiry" />
+        </div>
+        <div class="form-group">
+          <label>Πληρωμή</label>
+          <select id="fPaid">
+            <option value="paid">Εξοφλημένο</option>
+            <option value="unpaid">Απλήρωτο</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-months">
+        <button type="button" id="ext1Btn">+1 Μήνας</button>
+        <button type="button" id="ext3Btn">+3 Μήνες</button>
+        <button type="button" id="ext6Btn">+6 Μήνες</button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="danger" id="deleteBtn">Διαγραφή Πελάτη</button>
+        <div style="display:flex; gap:8px; margin-left:auto;">
+          <button type="button" id="cancelEditBtn">Ακύρωση</button>
+          <button type="button" class="primary" id="saveCustomerBtn">Αποθήκευση</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var STORAGE_KEY = "gd_parking_customers";
+  var currentFilter = "all";
+  var customers = [];
+  var isApplyingRemoteSync = false;
+
+  /* Ρύθμιση Real-Time Συγχρονισμού μέσω Supabase REST API */
+  var SUPABASE_CONFIG = {
+    enabled: true,
+    projectUrl: "https://ifosuirghwaapbexpvep.supabase.co",
+    publishableKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlmb3N1aXJnaHdhYXBiZXhwdmVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NjAzNzUsImV4cCI6MjExMzAzNjM3NX0.1U13nP4UX-Iii5o3w8pK_HQi6Sxnp5Vjtj8a7lnRgKM",
+    table: "parking_state",
+    rowId: 1,
+    pollIntervalMs: 4000
+  };
+
+  function getSupabaseRowUrl() {
+    var base = String(SUPABASE_CONFIG.projectUrl || "").replace(/\/+$/, "");
+    return base + "/rest/v1/" + encodeURIComponent(SUPABASE_CONFIG.table) + "?id=eq." + encodeURIComponent(SUPABASE_CONFIG.rowId);
+  }
+
+  function getSupabaseHeaders(extra) {
+    var h = {
+      "apikey": SUPABASE_CONFIG.publishableKey,
+      "Authorization": "Bearer " + SUPABASE_CONFIG.publishableKey,
+      "Content-Type": "application/json"
+    };
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) {
+          h[k] = extra[k];
+        }
+      }
+    }
+    return h;
+  }
+
+  function loadInitialCustomers() {
+    try {
+      if (window.localStorage) {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  customers = loadInitialCustomers();
+
+  function pushToRealtimeCloud() {
+    if (isApplyingRemoteSync) return;
+    if (!SUPABASE_CONFIG.enabled || !SUPABASE_CONFIG.projectUrl || !SUPABASE_CONFIG.publishableKey) return;
+    var url = getSupabaseRowUrl();
+    try {
+      fetch(url, {
+        method: "PATCH",
+        headers: getSupabaseHeaders({ "Prefer": "return=minimal" }),
+        body: JSON.stringify({
+          customers: customers,
+          updated_at: new Date().toISOString()
+        })
+      }).then(function(res) {
+        if (res && res.status === 404) {
+          return fetch(String(SUPABASE_CONFIG.projectUrl || "").replace(/\/+$/, "") + "/rest/v1/" + encodeURIComponent(SUPABASE_CONFIG.table), {
+            method: "POST",
+            headers: getSupabaseHeaders({ "Prefer": "resolution=merge-duplicates,return=minimal" }),
+            body: JSON.stringify({
+              id: SUPABASE_CONFIG.rowId,
+              customers: customers,
+              updated_at: new Date().toISOString()
+            })
+          });
+        }
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  function pullFromRealtimeCloud() {
+    if (!SUPABASE_CONFIG.enabled || !SUPABASE_CONFIG.projectUrl || !SUPABASE_CONFIG.publishableKey) return;
+    var url = getSupabaseRowUrl() + "&select=customers";
+    try {
+      fetch(url, {
+        method: "GET",
+        cache: "no-store",
+        headers: getSupabaseHeaders()
+      })
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(rows) {
+          if (!Array.isArray(rows) || rows.length === 0) return;
+          var remoteCustomers = rows[0] && Array.isArray(rows[0].customers) ? rows[0].customers : null;
+          if (!remoteCustomers) return;
+          var nextJson = JSON.stringify(remoteCustomers);
+          var currJson = JSON.stringify(customers);
+          if (nextJson !== currJson) {
+            isApplyingRemoteSync = true;
+            customers = remoteCustomers;
+            try {
+              if (window.localStorage) {
+                window.localStorage.setItem(STORAGE_KEY, nextJson);
+              }
+            } catch (e) {}
+            render();
+            checkGate();
+            if (document.getElementById("revenueModal").classList.contains("open")) {
+              renderRevenueModal();
+            }
+            isApplyingRemoteSync = false;
+          }
+        })
+        .catch(function() {});
+    } catch (e) {}
+  }
+
+  function persist() {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+      }
+    } catch (e) {}
+    pushToRealtimeCloud();
+  }
+
+  function openModal(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.classList.add("open");
+      el.style.display = "flex";
+    }
+  }
+
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.classList.remove("open");
+      el.style.display = "none";
+    }
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function formatDMY(isoDate) {
+    if (!isoDate) return "—";
+    var parts = String(isoDate).split("-");
+    if (parts.length !== 3) return String(isoDate);
+    return pad2(Number(parts[2])) + "/" + pad2(Number(parts[1])) + "/" + parts[0];
+  }
+
+  function addMonthsISO(isoDate, monthsToAdd) {
+    try {
+      if (!isoDate) return "";
+      var parts = String(isoDate).split("-");
+      if (parts.length !== 3) return "";
+      var dt = new Date(Number(parts[0]), Number(parts[1]) - 1 + Number(monthsToAdd || 0), Number(parts[2]));
+      if (isNaN(dt.getTime())) return "";
+      return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate());
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function getVehiclesCount(c) {
+    return Math.max(1, Number(c && c.vehicles) || 1);
+  }
+
+  function getMonthlyCharge(c) {
+    var price = Number(c && c.price) || 0;
+    var veh = getVehiclesCount(c);
+    return price * veh;
+  }
+
+  function getCustomerPlatesList(c) {
+    if (!c) return [];
+    if (Array.isArray(c.plates) && c.plates.length > 0) {
+      return c.plates.map(function(p) { return String(p || "").trim().toUpperCase(); }).filter(Boolean);
+    }
+    var list = [];
+    if (c.plate) list.push(String(c.plate).trim().toUpperCase());
+    if (c.plate2) {
+      String(c.plate2).split(",").forEach(function(p) {
+        var clean = p.trim().toUpperCase();
+        if (clean) list.push(clean);
+      });
+    }
+    return list;
+  }
+
+  function getPlatesText(c) {
+    var list = getCustomerPlatesList(c);
+    return list.length > 0 ? list.join(" / ") : "—";
+  }
+
+  function getSearchablePlates(c) {
+    return getCustomerPlatesList(c).join(" ");
+  }
+
+  function buildHistoryForCustomer(startVal, monthsVal, monthlyAmount, defaultPaidStatus, existingHistory) {
+    var safeMonths = Math.max(1, Number(monthsVal) || 1);
+    var list = [];
+    var existingMap = {};
+
+    if (Array.isArray(existingHistory)) {
+      for (var k = 0; k < existingHistory.length; k++) {
+        var item = existingHistory[k];
+        if (item && item.monthIndex) {
+          existingMap[Number(item.monthIndex)] = item;
+        }
+      }
+    }
+
+    for (var m = 1; m <= safeMonths; m++) {
+      var mStart = addMonthsISO(startVal, m - 1);
+      var mEnd = addMonthsISO(startVal, m);
+      var prev = existingMap[m];
+      var paidVal = prev ? (prev.paid === "unpaid" ? "unpaid" : "paid") : (defaultPaidStatus === "unpaid" ? "unpaid" : "paid");
+      var amtVal = prev && typeof prev.amount === "number" ? prev.amount : monthlyAmount;
+
+      list.push({
+        monthIndex: m,
+        startDate: mStart,
+        endDate: mEnd,
+        amount: amtVal,
+        paid: paidVal
+      });
+    }
+    return list;
+  }
+
+  function ensureCustomerHistory(c) {
+    if (!c) return [];
+    var mCount = Math.max(1, Number(c.months) || 1);
+    var startV = c.startDate || todayISO();
+    var fallbackPaid = c.paid === "unpaid" ? "unpaid" : "paid";
+    var monthlyAmt = getMonthlyCharge(c);
+
+    if (!Array.isArray(c.history) || c.history.length !== mCount) {
+      c.history = buildHistoryForCustomer(startV, mCount, monthlyAmt, fallbackPaid, c.history);
+    }
+    return c.history;
+  }
+
+  function runBackgroundAutoRenewal() {
+    var changed = false;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    for (var i = 0; i < customers.length; i++) {
+      var c = customers[i];
+      if (!c) continue;
+      if (!c.startDate) c.startDate = todayISO();
+      var hist = ensureCustomerHistory(c);
+      var mCount = Math.max(1, Number(c.months) || hist.length || 1);
+      var expISO = c.expiry || addMonthsISO(c.startDate, mCount);
+      c.expiry = expISO;
+
+      var expDate = new Date(expISO + "T00:00:00");
+      if (isNaN(expDate.getTime())) continue;
+
+      var guard = 0;
+      while (expDate <= today && guard < 120) {
+        guard++;
+        var nextIdx = hist.length + 1;
+        var mStart = addMonthsISO(c.startDate, nextIdx - 1);
+        var mEnd = addMonthsISO(c.startDate, nextIdx);
+        hist.push({
+          monthIndex: nextIdx,
+          startDate: mStart,
+          endDate: mEnd,
+          amount: getMonthlyCharge(c),
+          paid: "unpaid"
+        });
+        c.months = hist.length;
+        c.expiry = mEnd;
+        expDate = new Date(c.expiry + "T00:00:00");
+        changed = true;
+      }
+
+      if (changed) {
+        syncCustomerPaidFlagFromHistory(c);
+      }
+    }
+
+    if (changed) {
+      persist();
+    }
+  }
+
+  function getCustomerPaidTotal(c) {
+    var hist = ensureCustomerHistory(c);
+    var sum = 0;
+    for (var i = 0; i < hist.length; i++) {
+      if (hist[i].paid === "paid") {
+        sum += Number(hist[i].amount) || 0;
+      }
+    }
+    return sum;
+  }
+
+  function getCustomerUnpaidTotal(c) {
+    var hist = ensureCustomerHistory(c);
+    var sum = 0;
+    for (var i = 0; i < hist.length; i++) {
+      if (hist[i].paid !== "paid") {
+        sum += Number(hist[i].amount) || 0;
+      }
+    }
+    return sum;
+  }
+
+  function getCustomerTotal(c) {
+    var hist = ensureCustomerHistory(c);
+    if (hist.length > 0) {
+      return getCustomerPaidTotal(c) + getCustomerUnpaidTotal(c);
+    }
+    var price = Number(c && c.price) || 0;
+    var months = Math.max(1, Number(c && c.months) || 1);
+    var veh = getVehiclesCount(c);
+    return price * months * veh;
+  }
+
+  function getPaymentSummary(c) {
+    var hist = ensureCustomerHistory(c);
+    var paidCount = 0;
+    var unpaidCount = 0;
+    for (var i = 0; i < hist.length; i++) {
+      if (hist[i].paid === "paid") paidCount++;
+      else unpaidCount++;
+    }
+    if (unpaidCount === 0) {
+      return { code: "paid", label: "Εξοφλημένο", hasPaid: true, hasUnpaid: false };
+    }
+    if (paidCount === 0) {
+      return { code: "unpaid", label: "Απλήρωτο", hasPaid: false, hasUnpaid: true };
+    }
+    return {
+      code: "partial",
+      label: "Μερικώς (" + paidCount + "/" + hist.length + " εξοφλημένοι)",
+      hasPaid: true,
+      hasUnpaid: true
+    };
+  }
+
+  function syncCustomerPaidFlagFromHistory(c) {
+    var sum = getPaymentSummary(c);
+    c.paid = sum.hasUnpaid ? "unpaid" : "paid";
+  }
+
+  function getStatus(c) {
+    try {
+      if (!c || !c.expiry) return { code: "active", label: "Ενεργός" };
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var exp = new Date(c.expiry + "T00:00:00");
+      if (isNaN(exp.getTime())) return { code: "active", label: "Ενεργός" };
+      if (exp < today) return { code: "expired", label: "Έληξε" };
+      return { code: "active", label: "Ενεργός" };
+    } catch (e) {
+      return { code: "active", label: "Ενεργός" };
+    }
+  }
+
+  function buildPlateInputs(count, existingPlates) {
+    var container = document.getElementById("platesContainer");
+    if (!container) return;
+    container.innerHTML = "";
+    var safeCount = Math.max(1, Number(count) || 1);
+    container.className = safeCount === 1 ? "plates-grid single" : "plates-grid";
+    for (var i = 0; i < safeCount; i++) {
+      var div = document.createElement("div");
+      div.className = "form-group";
+      var lbl = document.createElement("label");
+      lbl.textContent = safeCount === 1 ? "Πινακίδα" : "Πινακίδα " + (i + 1) + "ου Οχήματος";
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "vehicle-plate-input";
+      inp.style.textTransform = "uppercase";
+      inp.value = (existingPlates && existingPlates[i]) ? existingPlates[i] : "";
+      div.appendChild(lbl);
+      div.appendChild(inp);
+      container.appendChild(div);
+    }
+  }
+
+  function readPlateInputs() {
+    var inputs = document.querySelectorAll("#platesContainer .vehicle-plate-input");
+    var res = [];
+    for (var i = 0; i < inputs.length; i++) {
+      var val = String(inputs[i].value || "").trim().toUpperCase();
+      if (val) res.push(val);
+    }
+    return res;
+  }
+
+  function onVehiclesChange() {
+    var currentVals = readPlateInputs();
+    var count = Math.max(1, Number(document.getElementById("fVehicles").value) || 1);
+    buildPlateInputs(count, currentVals);
+  }
+
+  function recalcFromStart() {
+    var startVal = document.getElementById("fStart").value;
+    var monthsVal = Math.max(1, Number(document.getElementById("fMonths").value) || 1);
+    if (!startVal) {
+      startVal = todayISO();
+      document.getElementById("fStart").value = startVal;
+    }
+    document.getElementById("fExpiry").value = addMonthsISO(startVal, monthsVal);
+  }
+
+  function openAddModal() {
+    var t = todayISO();
+    var exp = addMonthsISO(t, 1);
+
+    document.getElementById("editIndex").value = "-1";
+    document.getElementById("modalTitle").textContent = "Προσθήκη Νέου Πελάτη";
+    document.getElementById("fName").value = "";
+    document.getElementById("fType").value = "ΙΧ";
+    document.getElementById("fVehicles").value = "1";
+    document.getElementById("fPhone").value = "";
+    document.getElementById("fPrice").value = "60";
+    document.getElementById("fStart").value = t;
+    document.getElementById("fMonths").value = "1";
+    document.getElementById("fExpiry").value = exp;
+    document.getElementById("fPaid").value = "paid";
+    document.getElementById("deleteBtn").style.display = "none";
+
+    buildPlateInputs(1, []);
+    openModal("editModal");
+  }
+
+  function openEditModal(index) {
+    runBackgroundAutoRenewal();
+    var c = customers[index];
+    if (!c) return;
+    ensureCustomerHistory(c);
+    var vehCount = getVehiclesCount(c);
+    var existingPlates = getCustomerPlatesList(c);
+    var startV = c.startDate || todayISO();
+    var mV = Math.max(1, Number(c.months) || 1);
+    var expV = c.expiry || addMonthsISO(startV, mV);
+    var paySum = getPaymentSummary(c);
+
+    document.getElementById("editIndex").value = String(index);
+    document.getElementById("modalTitle").textContent = "Επεξεργασία Πελάτη";
+    document.getElementById("fName").value = c.name || "";
+    document.getElementById("fType").value = c.type || "ΙΧ";
+    document.getElementById("fVehicles").value = String(vehCount);
+    document.getElementById("fPhone").value = c.phone || "";
+    document.getElementById("fPrice").value = c.price != null ? c.price : 60;
+    document.getElementById("fStart").value = startV;
+    document.getElementById("fMonths").value = String(mV);
+    document.getElementById("fExpiry").value = expV;
+    document.getElementById("fPaid").value = paySum.hasUnpaid ? "unpaid" : "paid";
+    document.getElementById("deleteBtn").style.display = "inline-flex";
+
+    buildPlateInputs(vehCount, existingPlates);
+    openModal("editModal");
+  }
+
+  function saveCustomer() {
+    var idx = Number(document.getElementById("editIndex").value);
+    var isEditing = !isNaN(idx) && idx >= 0 && idx < customers.length;
+    var oldCustomer = isEditing ? customers[idx] : null;
+
+    var rawName = document.getElementById("fName").value;
+    var name = (rawName ? String(rawName).trim() : "") || "Πελάτης";
+
+    var startVal = document.getElementById("fStart").value || todayISO();
+    var monthsVal = Math.max(1, Number(document.getElementById("fMonths").value) || 1);
+    var expVal = document.getElementById("fExpiry").value || addMonthsISO(startVal, monthsVal);
+    var vehVal = Math.max(1, Number(document.getElementById("fVehicles").value) || 1);
+    var priceVal = Number(document.getElementById("fPrice").value) || 0;
+    var platesList = readPlateInputs();
+    var paidSelectVal = document.getElementById("fPaid").value === "unpaid" ? "unpaid" : "paid";
+
+    var monthlyAmt = priceVal * vehVal;
+    var existingHist = oldCustomer ? ensureCustomerHistory(oldCustomer) : [];
+    var prevMonths = oldCustomer ? Math.max(1, Number(oldCustomer.months) || 1) : 0;
+    var prevPaidSelect = oldCustomer ? (oldCustomer.paid === "unpaid" ? "unpaid" : "paid") : paidSelectVal;
+
+    var updatedHistory = [];
+    for (var m = 1; m <= monthsVal; m++) {
+      var mStart = addMonthsISO(startVal, m - 1);
+      var mEnd = addMonthsISO(startVal, m);
+      var oldEntry = existingHist[m - 1];
+      var entryPaid = paidSelectVal;
+
+      if (oldCustomer && m <= prevMonths && oldEntry && prevPaidSelect === paidSelectVal) {
+        entryPaid = oldEntry.paid === "unpaid" ? "unpaid" : "paid";
+      }
+
+      updatedHistory.push({
+        monthIndex: m,
+        startDate: mStart,
+        endDate: mEnd,
+        amount: monthlyAmt,
+        paid: entryPaid
+      });
+    }
+
+    var record = {
+      name: name,
+      type: document.getElementById("fType").value || "ΙΧ",
+      vehicles: vehVal,
+      phone: String(document.getElementById("fPhone").value || "").trim(),
+      plates: platesList,
+      plate: platesList[0] || "",
+      price: priceVal,
+      startDate: startVal,
+      months: monthsVal,
+      expiry: expVal,
+      paid: paidSelectVal,
+      history: updatedHistory
+    };
+
+    syncCustomerPaidFlagFromHistory(record);
+
+    if (!Array.isArray(customers)) customers = [];
+
+    if (isEditing) {
+      customers[idx] = record;
+    } else {
+      customers.push(record);
+    }
+
+    persist();
+    render();
+    checkGate();
+    closeModal("editModal");
+  }
+
+  function deleteCustomer(index) {
+    var c = customers[index];
+    if (!c) return;
+    if (!confirm("Είσαι σίγουρος ότι θέλεις να διαγράψεις τον πελάτη \"" + c.name + "\";")) return;
+    customers.splice(index, 1);
+    persist();
+    render();
+    checkGate();
+    closeModal("detailsModal");
+  }
+
+  function extendMonths(months) {
+    var mInp = document.getElementById("fMonths");
+    mInp.value = String(Math.max(1, Number(mInp.value) || 1) + Number(months || 1));
+    recalcFromStart();
+  }
+
+  function appendMonthToCustomer(index, paidStatus) {
+    var c = customers[index];
+    if (!c) return;
+    var hist = ensureCustomerHistory(c);
+    var baseStart = c.startDate || todayISO();
+    if (!c.startDate) c.startDate = baseStart;
+
+    var nextMonthIdx = hist.length + 1;
+    var mStart = addMonthsISO(baseStart, nextMonthIdx - 1);
+    var mEnd = addMonthsISO(baseStart, nextMonthIdx);
+    var monthlyAmt = getMonthlyCharge(c);
+
+    hist.push({
+      monthIndex: nextMonthIdx,
+      startDate: mStart,
+      endDate: mEnd,
+      amount: monthlyAmt,
+      paid: paidStatus === "unpaid" ? "unpaid" : "paid"
+    });
+
+    c.months = hist.length;
+    c.expiry = addMonthsISO(baseStart, c.months);
+    syncCustomerPaidFlagFromHistory(c);
+
+    persist();
+    render();
+    checkGate();
+  }
+
+  function toggleHistoryPayment(customerIdx, histIdx) {
+    var c = customers[customerIdx];
+    if (!c) return;
+    var hist = ensureCustomerHistory(c);
+    if (!hist[histIdx]) return;
+
+    hist[histIdx].paid = hist[histIdx].paid === "paid" ? "unpaid" : "paid";
+    syncCustomerPaidFlagFromHistory(c);
+
+    persist();
+    render();
+    checkGate();
+    openDetailsModal(customerIdx);
+  }
+
+  function deleteHistoryItem(customerIdx, histIdx) {
+    var c = customers[customerIdx];
+    if (!c) return;
+    var hist = ensureCustomerHistory(c);
+    if (hist.length <= 1) {
+      alert("Πρέπει να υπάρχει τουλάχιστον ένας μήνας συνδρομής.");
+      return;
+    }
+    hist.splice(histIdx, 1);
+    var baseStart = c.startDate || todayISO();
+    for (var i = 0; i < hist.length; i++) {
+      hist[i].monthIndex = i + 1;
+      hist[i].startDate = addMonthsISO(baseStart, i);
+      hist[i].endDate = addMonthsISO(baseStart, i + 1);
+    }
+    c.months = hist.length;
+    c.expiry = addMonthsISO(baseStart, c.months);
+    syncCustomerPaidFlagFromHistory(c);
+
+    persist();
+    render();
+    checkGate();
+    openDetailsModal(customerIdx);
+  }
+
+  function renderHistoryList(index) {
+    var c = customers[index];
+    var box = document.getElementById("detailsHistoryList");
+    if (!c || !box) return;
+    var hist = ensureCustomerHistory(c);
+    box.innerHTML = "";
+
+    for (var i = 0; i < hist.length; i++) {
+      var item = hist[i];
+      var isItemPaid = item.paid === "paid";
+      var row = document.createElement("div");
+      row.className = "history-row";
+
+      var main = document.createElement("div");
+      main.className = "history-main";
+      main.innerHTML =
+        "<span class='history-period'>" + item.monthIndex + "ος Μήνας (" + formatDMY(item.startDate) + " – " + formatDMY(item.endDate) + ")</span>" +
+        "<span class='history-meta'>Ποσό: <strong>" + (Number(item.amount) || 0) + " €</strong></span>";
+
+      var actions = document.createElement("div");
+      actions.className = "history-actions";
+
+      var pill = document.createElement("span");
+      pill.className = "pill " + (isItemPaid ? "paid" : "unpaid");
+      pill.textContent = isItemPaid ? "Εξοφλημένο" : "Απλήρωτο";
+
+      var toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = isItemPaid ? "sm" : "sm success";
+      toggleBtn.textContent = isItemPaid ? "Σήμανση Απλήρωτο" : "Εξόφληση Μήνα";
+      (function(cIdx, hIdx) {
+        toggleBtn.onclick = function() {
+          toggleHistoryPayment(cIdx, hIdx);
+        };
+      })(index, i);
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "sm danger";
+      delBtn.textContent = "✕";
+      (function(cIdx, hIdx) {
+        delBtn.onclick = function() {
+          deleteHistoryItem(cIdx, hIdx);
+        };
+      })(index, i);
+
+      actions.appendChild(pill);
+      actions.appendChild(toggleBtn);
+      actions.appendChild(delBtn);
+
+      row.appendChild(main);
+      row.appendChild(actions);
+      box.appendChild(row);
+    }
+  }
+
+  function openDetailsModal(index) {
+    runBackgroundAutoRenewal();
+    var c = customers[index];
+    if (!c) return;
+    ensureCustomerHistory(c);
+    var st = getStatus(c);
+    var paySum = getPaymentSummary(c);
+    var mCount = Math.max(1, Number(c.months) || 1);
+    var vehCount = getVehiclesCount(c);
+    var totalVal = getCustomerTotal(c);
+    var paidVal = getCustomerPaidTotal(c);
+    var unpaidVal = getCustomerUnpaidTotal(c);
+    var expDate = formatDMY(c.expiry);
+
+    document.getElementById("detailsTitle").textContent = c.name;
+
+    document.getElementById("detailsContent").innerHTML =
+      "<div class='detail-item'><div class='d-lbl'>Τύπος Οχήματος</div><div class='d-val'>" + c.type + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Αριθμός Οχημάτων</div><div class='d-val'>" + vehCount + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Τηλέφωνο</div><div class='d-val'>" + (c.phone || "—") + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Πινακίδα</div><div class='d-val'>" + getPlatesText(c) + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Τιμή / Μήνα</div><div class='d-val'>" + (Number(c.price) || 0) + " €</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Μήνες Συνδρομής</div><div class='d-val'>" + mCount + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Έναρξη</div><div class='d-val'>" + formatDMY(c.startDate) + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Ημ. Λήξης</div><div class='d-val'>" + expDate + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Εξοφλημένα / Υπόλοιπο</div><div class='d-val'><span style='color:var(--green)'>" + paidVal + " €</span> / <span style='color:var(--amber)'>" + unpaidVal + " €</span></div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Σύνολο</div><div class='d-val' style='color:var(--accent)'>" + totalVal + " €</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Πληρωμή</div><div class='d-val'><span class='pill " + paySum.code + "'>" + paySum.label + "</span></div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Κατάσταση</div><div class='d-val'><span class='pill " + st.code + "'>" + st.label + "</span></div></div>";
+
+    renderHistoryList(index);
+
+    document.getElementById("detAddHistoryMonthBtn").onclick = function() {
+      appendMonthToCustomer(index, "unpaid");
+      openDetailsModal(index);
+    };
+    document.getElementById("detEditBtn").onclick = function() {
+      closeModal("detailsModal");
+      openEditModal(index);
+    };
+    document.getElementById("detRenewBtn").onclick = function() {
+      appendMonthToCustomer(index, "paid");
+      openDetailsModal(index);
+    };
+    document.getElementById("detDeleteBtn").onclick = function() {
+      deleteCustomer(index);
+    };
+
+    openModal("detailsModal");
+  }
+
+  function openRevenueModal() {
+    renderRevenueModal();
+    openModal("revenueModal");
+  }
+
+  function renderRevenueModal() {
+    runBackgroundAutoRenewal();
+    var paidRev = 0;
+    var unpaidRev = 0;
+    var tbody = document.getElementById("revenueBody");
+    tbody.innerHTML = "";
+
+    for (var i = 0; i < customers.length; i++) {
+      var c = customers[i];
+      ensureCustomerHistory(c);
+      var cPaid = getCustomerPaidTotal(c);
+      var cUnpaid = getCustomerUnpaidTotal(c);
+      paidRev += cPaid;
+      unpaidRev += cUnpaid;
+
+      var paySum = getPaymentSummary(c);
+      var displayAmt = paySum.code === "paid" ? cPaid : (paySum.code === "unpaid" ? cUnpaid : getCustomerTotal(c));
+
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td><strong>" + c.name + "</strong></td>" +
+        "<td class='num-align'><strong>" + displayAmt + " €</strong></td>" +
+        "<td><span class='pill " + paySum.code + "'>" + paySum.label + "</span></td>";
+      tbody.appendChild(tr);
+    }
+
+    if (customers.length === 0) {
+      tbody.innerHTML = "<tr><td colspan='3' class='empty-state'>Δεν υπάρχουν καταχωρημένοι πελάτες.</td></tr>";
+    }
+
+    document.getElementById("revModalPaid").textContent = paidRev + " €";
+    document.getElementById("revModalUnpaid").textContent = unpaidRev + " €";
+  }
+
+  function checkGate() {
+    runBackgroundAutoRenewal();
+    var q = String(document.getElementById("gateInput").value || "").trim().toUpperCase();
+    var box = document.getElementById("gateResult");
+    if (!q) {
+      box.className = "gate-result";
+      box.textContent = "Αναμονή ελέγχου οχήματος...";
+      return;
+    }
+    var found = null;
+    for (var i = 0; i < customers.length; i++) {
+      var c = customers[i];
+      if ((c.phone && c.phone.indexOf(q) !== -1) || getSearchablePlates(c).indexOf(q) !== -1) {
+        found = c;
+        break;
+      }
+    }
+    if (!found) {
+      box.className = "gate-result deny";
+      box.textContent = "ΑΠΑΓΟΡΕΥΣΗ — Δεν βρέθηκε ενεργός πελάτης";
+      return;
+    }
+    var st = getStatus(found);
+    if (st.code === "expired") {
+      box.className = "gate-result deny";
+      box.textContent = "ΚΟΚΚΙΝΟ (" + found.name + ") — Η συνδρομή έληξε!";
+    } else {
+      box.className = "gate-result allow";
+      box.textContent = "ΑΝΟΙΓΕΙ Η ΜΠΑΡΑ — " + found.name + " (" + getPlatesText(found) + ")";
+    }
+  }
+
+  function syncFilterUI() {
+    var btns = document.querySelectorAll("#filterBtns button");
+    for (var i = 0; i < btns.length; i++) {
+      var f = btns[i].getAttribute("data-filter");
+      btns[i].classList.toggle("active", f === currentFilter);
+    }
+
+    var totalKpi = document.getElementById("kpiTotalBtn");
+    var activeKpi = document.getElementById("kpiActiveBtn");
+    var alertKpi = document.getElementById("kpiAlertBtn");
+    if (totalKpi) totalKpi.classList.toggle("selected", currentFilter === "all");
+    if (activeKpi) activeKpi.classList.toggle("selected", currentFilter === "active");
+    if (alertKpi) alertKpi.classList.toggle("selected", currentFilter === "expired");
+  }
+
+  function render() {
+    runBackgroundAutoRenewal();
+    var search = String(document.getElementById("searchInput").value || "").trim().toLowerCase();
+    var activeCount = 0, alerts = 0;
+
+    for (var i = 0; i < customers.length; i++) {
+      ensureCustomerHistory(customers[i]);
+      var st = getStatus(customers[i]);
+      if (st.code === "expired") alerts++;
+      else activeCount++;
+    }
+
+    document.getElementById("kpiTotal").textContent = customers.length;
+    document.getElementById("kpiActive").textContent = activeCount;
+    document.getElementById("kpiAlert").textContent = alerts;
+    syncFilterUI();
+
+    var tbody = document.getElementById("customersBody");
+    tbody.innerHTML = "";
+
+    var shown = 0;
+    for (var j = 0; j < customers.length; j++) {
+      var c = customers[j];
+      var st2 = getStatus(c);
+      var paySum = getPaymentSummary(c);
+      if (currentFilter === "active" && st2.code === "expired") continue;
+      if (currentFilter === "expired" && st2.code !== "expired") continue;
+      if (currentFilter === "paid" && !paySum.hasPaid) continue;
+      if (currentFilter === "unpaid" && !paySum.hasUnpaid) continue;
+
+      var hay = (c.name + " " + c.type + " " + c.phone + " " + getSearchablePlates(c) + " " + st2.label + " " + paySum.label).toLowerCase();
+      if (search && hay.indexOf(search) === -1) continue;
+
+      shown++;
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td><strong>" + c.name + "</strong></td>" +
+        "<td><strong>" + getPlatesText(c) + "</strong></td>" +
+        "<td><span class='pill " + st2.code + "'>" + st2.label + "</span></td>" +
+        "<td><span class='pill " + paySum.code + "'>" + paySum.label + "</span></td>" +
+        "<td><button type='button' class='sm primary' data-details-idx='" + j + "'>Στοιχεία</button></td>";
+      tbody.appendChild(tr);
+    }
+
+    if (shown === 0) {
+      tbody.innerHTML =
+        "<tr><td colspan='5' class='empty-state'>Δεν υπάρχουν καταχωρημένοι πελάτες ακόμα. Πάτα <strong>+ Προσθήκη Πελάτη</strong> για να προσθέσεις τον πρώτο.</td></tr>";
+    }
+  }
+
+  function exportCSV() {
+    runBackgroundAutoRenewal();
+    var headers = ["Ονοματεπώνυμο", "Τύπος Οχήματος", "Οχήματα", "Τηλέφωνο", "Πινακίδες", "Τιμή / Μήνα (€)", "Μήνες", "Εξοφλημένα (€)", "Απλήρωτα (€)", "Σύνολο (€)", "Έναρξη", "Ημ. Λήξης", "Πληρωμή", "Κατάσταση", "Ιστορικό"];
+    var lines = [headers.join(";")];
+    for (var i = 0; i < customers.length; i++) {
+      var c = customers[i];
+      var hist = ensureCustomerHistory(c);
+      var mCount = Math.max(1, Number(c.months) || 1);
+      var paySum = getPaymentSummary(c);
+      var histText = hist.map(function(h) {
+        return h.monthIndex + "ος (" + formatDMY(h.startDate) + "-" + formatDMY(h.endDate) + "): " + (Number(h.amount) || 0) + "€ [" + (h.paid === "paid" ? "Εξοφλημένο" : "Απλήρωτο") + "]";
+      }).join(" | ");
+
+      var row = [
+        c.name,
+        c.type,
+        getVehiclesCount(c),
+        c.phone,
+        getPlatesText(c),
+        Number(c.price) || 0,
+        mCount,
+        getCustomerPaidTotal(c),
+        getCustomerUnpaidTotal(c),
+        getCustomerTotal(c),
+        formatDMY(c.startDate),
+        formatDMY(c.expiry),
+        paySum.label,
+        getStatus(c).label,
+        histText
+      ];
+      for (var k = 0; k < row.length; k++) {
+        row[k] = '"' + String(row[k] == null ? "" : row[k]).replace(/"/g, '""') + '"';
+      }
+      lines.push(row.join(";"));
+    }
+    var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "GD_Parking_" + formatDMY(todayISO()).replace(/\//g, "-") + ".csv";
+    a.click();
+  }
+
+  function startLiveClockLoops() {
+    setInterval(function() {
+      render();
+      checkGate();
+      if (document.getElementById("revenueModal").classList.contains("open")) {
+        renderRevenueModal();
+      }
+    }, 60000);
+
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) {
+        render();
+        checkGate();
+        pullFromRealtimeCloud();
+      }
+    });
+
+    window.addEventListener("storage", function(e) {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          var parsed = JSON.parse(e.newValue);
+          if (Array.isArray(parsed)) {
+            isApplyingRemoteSync = true;
+            customers = parsed;
+            render();
+            checkGate();
+            isApplyingRemoteSync = false;
+          }
+        } catch (err) {}
+      }
+    });
+
+    if (SUPABASE_CONFIG.enabled && SUPABASE_CONFIG.projectUrl && SUPABASE_CONFIG.publishableKey) {
+      pullFromRealtimeCloud();
+      setInterval(pullFromRealtimeCloud, Math.max(2000, Number(SUPABASE_CONFIG.pollIntervalMs) || 4000));
+    }
+  }
+
+  function bindEvents() {
+    document.getElementById("addCustomerBtn").addEventListener("click", openAddModal);
+    document.getElementById("revenueBtn").addEventListener("click", openRevenueModal);
+    document.getElementById("exportBtn").addEventListener("click", exportCSV);
+
+    document.getElementById("saveCustomerBtn").addEventListener("click", saveCustomer);
+    document.getElementById("cancelEditBtn").addEventListener("click", function() { closeModal("editModal"); });
+    document.getElementById("closeEditBtn").addEventListener("click", function() { closeModal("editModal"); });
+    document.getElementById("editModal").addEventListener("click", function(e) { if (e.target === this) closeModal("editModal"); });
+
+    document.getElementById("deleteBtn").addEventListener("click", function() {
+      var idx = Number(document.getElementById("editIndex").value);
+      if (!isNaN(idx) && idx >= 0 && customers[idx]) {
+        deleteCustomer(idx);
+        closeModal("editModal");
+      }
+    });
+
+    document.getElementById("fVehicles").addEventListener("change", onVehiclesChange);
+    document.getElementById("fStart").addEventListener("change", recalcFromStart);
+    document.getElementById("fMonths").addEventListener("input", recalcFromStart);
+    document.getElementById("fMonths").addEventListener("change", recalcFromStart);
+
+    document.getElementById("ext1Btn").addEventListener("click", function() { extendMonths(1); });
+    document.getElementById("ext3Btn").addEventListener("click", function() { extendMonths(3); });
+    document.getElementById("ext6Btn").addEventListener("click", function() { extendMonths(6); });
+
+    document.getElementById("closeDetailsBtn").addEventListener("click", function() { closeModal("detailsModal"); });
+    document.getElementById("detailsModal").addEventListener("click", function(e) { if (e.target === this) closeModal("detailsModal"); });
+
+    document.getElementById("closeRevenueBtn").addEventListener("click", function() { closeModal("revenueModal"); });
+    document.getElementById("closeRevenueFooterBtn").addEventListener("click", function() { closeModal("revenueModal"); });
+    document.getElementById("revenueModal").addEventListener("click", function(e) { if (e.target === this) closeModal("revenueModal"); });
+
+    document.getElementById("customersBody").addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-details-idx]");
+      if (btn) openDetailsModal(Number(btn.getAttribute("data-details-idx")));
+    });
+
+    document.querySelectorAll("[data-kpi-filter]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var targetFilter = btn.getAttribute("data-kpi-filter");
+        if (targetFilter === "all") {
+          currentFilter = currentFilter === "all" ? "none" : "all";
+        } else {
+          currentFilter = currentFilter === targetFilter ? "all" : targetFilter;
+        }
+        render();
+      });
+    });
+
+    document.getElementById("filterBtns").addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      var targetFilter = btn.getAttribute("data-filter");
+      currentFilter = currentFilter === targetFilter ? "all" : targetFilter;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("gateInput").addEventListener("input", checkGate);
+  }
+
+  bindEvents();
+  render();
+  startLiveClockLoops();
+</script>
+</body>
+</html>
