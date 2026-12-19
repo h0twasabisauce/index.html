@@ -2,7 +2,12 @@
 <html lang="el">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="G&D Parking" />
   <title>G&D PARKING</title>
   <style>
     :root {
@@ -812,6 +817,103 @@
         width: 100%;
       }
     }
+
+    /* ===== Mobile (iPhone / Android) ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    button, input, select { -webkit-tap-highlight-color: transparent; }
+    body {
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      padding-top: max(22px, env(safe-area-inset-top));
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+    }
+
+    @media (max-width: 720px) {
+      body { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+
+      /* 16px inputs: το iPhone δεν κάνει αυτόματο zoom */
+      input, select, .search-box,
+      .gate-bar input, .form-group input, .form-group select { font-size: 16px !important; }
+
+      button { min-height: 44px; }
+      button.sm { min-height: 40px; }
+
+      header { padding: 14px; }
+      .header-actions { width: 100%; }
+      .header-actions button { flex: 1 1 100%; }
+      #addCustomerBtn { flex-basis: 100%; }
+      #revenueBtn, #exportBtn { flex: 1 1 calc(50% - 5px); }
+
+      .gate-bar { flex-direction: column; align-items: stretch; padding: 14px; }
+      .gate-bar input { min-width: 0; width: 100%; }
+      .gate-result { min-width: 0; width: 100%; font-size: 0.95rem; padding: 14px; }
+
+      .kpis { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .kpi { padding: 12px 10px; }
+      .kpi .title { font-size: 0.64rem; }
+      .kpi .val { font-size: 1.35rem; }
+
+      .card { padding: 14px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .filters { width: 100%; }
+      .filters button { flex: 1; }
+      .search-box { width: 100%; min-width: 0; }
+
+      /* Πίνακας -> κάρτες */
+      .table-wrap { border: none; overflow: visible; }
+      .card table, .card thead, .card tbody, .card tr, .card td { display: block; width: 100%; }
+      .card thead { display: none; }
+      .card tbody tr {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 6px 14px;
+        margin-bottom: 10px;
+      }
+      .card tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border);
+        white-space: normal;
+        text-align: right;
+      }
+      .card tbody td:last-child { border-bottom: none; padding-top: 12px; }
+      .card tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .card tbody td[data-label="Στοιχεία"]::before { content: none; }
+      .card tbody td[data-label="Στοιχεία"] button { width: 100%; min-height: 46px; }
+      .card tbody td.empty-state { display: block; text-align: center; }
+      .card tbody td.empty-state::before { content: none; }
+
+      /* Παράθυρα σχεδόν πλήρους οθόνης */
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal, .modal.wide {
+        max-width: 100%;
+        max-height: 94vh;
+        max-height: 94dvh;
+        border-radius: 20px 20px 0 0;
+        padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+        -webkit-overflow-scrolling: touch;
+      }
+      .modal-footer { flex-direction: column-reverse; }
+      .modal-footer > div { width: 100%; margin-left: 0 !important; flex-direction: column; }
+      .modal-footer button { width: 100%; }
+      .quick-months { flex-wrap: wrap; }
+      .history-row { flex-direction: column; align-items: flex-start; }
+      .history-actions { width: 100%; }
+      .history-actions button { flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -832,7 +934,7 @@
 
   <div class="gate-bar">
     <label for="gateInput">Έλεγχος Εισόδου (Τηλέφωνο / Πινακίδα):</label>
-    <input type="text" id="gateInput" />
+    <input type="text" id="gateInput" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" />
     <div class="gate-result" id="gateResult">Αναμονή ελέγχου οχήματος...</div>
   </div>
 
@@ -858,6 +960,7 @@
             <th>Ονοματεπώνυμο</th>
             <th>Πινακίδα</th>
             <th>Κατάσταση</th>
+            <th>Λήξη</th>
             <th>Πληρωμή</th>
             <th>Στοιχεία</th>
           </tr>
@@ -977,7 +1080,7 @@
 
       <div class="form-group">
         <label>Τηλέφωνο</label>
-        <input type="text" id="fPhone" />
+        <input type="tel" inputmode="tel" autocomplete="off" id="fPhone" />
       </div>
 
       <div id="platesContainer" class="plates-grid single"></div>
@@ -1276,48 +1379,15 @@
 
   function runBackgroundAutoRenewal() {
     var changed = false;
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-
     for (var i = 0; i < customers.length; i++) {
       var c = customers[i];
       if (!c) continue;
-      if (!c.startDate) c.startDate = todayISO();
-      var hist = ensureCustomerHistory(c);
-      var mCount = Math.max(1, Number(c.months) || hist.length || 1);
-      var expISO = c.expiry || addMonthsISO(c.startDate, mCount);
-      c.expiry = expISO;
-
-      var expDate = new Date(expISO + "T00:00:00");
-      if (isNaN(expDate.getTime())) continue;
-
-      var guard = 0;
-      while (expDate <= today && guard < 120) {
-        guard++;
-        var nextIdx = hist.length + 1;
-        var mStart = addMonthsISO(c.startDate, nextIdx - 1);
-        var mEnd = addMonthsISO(c.startDate, nextIdx);
-        hist.push({
-          monthIndex: nextIdx,
-          startDate: mStart,
-          endDate: mEnd,
-          amount: getMonthlyCharge(c),
-          paid: "unpaid"
-        });
-        c.months = hist.length;
-        c.expiry = mEnd;
-        expDate = new Date(c.expiry + "T00:00:00");
-        changed = true;
-      }
-
-      if (changed) {
-        syncCustomerPaidFlagFromHistory(c);
-      }
+      if (!c.startDate) { c.startDate = todayISO(); changed = true; }
+      ensureCustomerHistory(c);
+      var mCount = Math.max(1, Number(c.months) || 1);
+      if (!c.expiry) { c.expiry = addMonthsISO(c.startDate, mCount); changed = true; }
     }
-
-    if (changed) {
-      persist();
-    }
+    if (changed) persist();
   }
 
   function getCustomerPaidTotal(c) {
@@ -1380,6 +1450,32 @@
     c.paid = sum.hasUnpaid ? "unpaid" : "paid";
   }
 
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function(m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  function getDaysToExpiry(c) {
+    if (!c || !c.expiry) return null;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var exp = new Date(c.expiry + "T00:00:00");
+    if (isNaN(exp.getTime())) return null;
+    return Math.round((exp - today) / 86400000);
+  }
+
+  function getExpiryText(c) {
+    var d = getDaysToExpiry(c);
+    if (d === null) return "";
+    if (d < 0) {
+      var n = -d;
+      return "Έληξε πριν " + n + (n === 1 ? " ημέρα" : " ημέρες");
+    }
+    if (d === 0) return "Λήγει σήμερα";
+    return "Λήγει σε " + d + (d === 1 ? " ημέρα" : " ημέρες");
+  }
+
   function getStatus(c) {
     try {
       if (!c || !c.expiry) return { code: "active", label: "Ενεργός" };
@@ -1409,6 +1505,9 @@
       inp.type = "text";
       inp.className = "vehicle-plate-input";
       inp.style.textTransform = "uppercase";
+      inp.setAttribute("autocapitalize", "characters");
+      inp.setAttribute("autocorrect", "off");
+      inp.setAttribute("spellcheck", "false");
       inp.value = (existingPlates && existingPlates[i]) ? existingPlates[i] : "";
       div.appendChild(lbl);
       div.appendChild(inp);
@@ -1723,14 +1822,15 @@
     document.getElementById("detailsTitle").textContent = c.name;
 
     document.getElementById("detailsContent").innerHTML =
-      "<div class='detail-item'><div class='d-lbl'>Τύπος Οχήματος</div><div class='d-val'>" + c.type + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Τύπος Οχήματος</div><div class='d-val'>" + esc(c.type) + "</div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Αριθμός Οχημάτων</div><div class='d-val'>" + vehCount + "</div></div>" +
-      "<div class='detail-item'><div class='d-lbl'>Τηλέφωνο</div><div class='d-val'>" + (c.phone || "—") + "</div></div>" +
-      "<div class='detail-item'><div class='d-lbl'>Πινακίδα</div><div class='d-val'>" + getPlatesText(c) + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Τηλέφωνο</div><div class='d-val'>" + esc(c.phone || "—") + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Πινακίδα</div><div class='d-val'>" + esc(getPlatesText(c)) + "</div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Τιμή / Μήνα</div><div class='d-val'>" + (Number(c.price) || 0) + " €</div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Μήνες Συνδρομής</div><div class='d-val'>" + mCount + "</div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Έναρξη</div><div class='d-val'>" + formatDMY(c.startDate) + "</div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Ημ. Λήξης</div><div class='d-val'>" + expDate + "</div></div>" +
+      "<div class='detail-item'><div class='d-lbl'>Λήξη</div><div class='d-val'>" + getExpiryText(c) + "</div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Εξοφλημένα / Υπόλοιπο</div><div class='d-val'><span style='color:var(--green)'>" + paidVal + " €</span> / <span style='color:var(--amber)'>" + unpaidVal + " €</span></div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Σύνολο</div><div class='d-val' style='color:var(--accent)'>" + totalVal + " €</div></div>" +
       "<div class='detail-item'><div class='d-lbl'>Πληρωμή</div><div class='d-val'><span class='pill " + paySum.code + "'>" + paySum.label + "</span></div></div>" +
@@ -1782,9 +1882,9 @@
 
       var tr = document.createElement("tr");
       tr.innerHTML =
-        "<td><strong>" + c.name + "</strong></td>" +
-        "<td class='num-align'><strong>" + displayAmt + " €</strong></td>" +
-        "<td><span class='pill " + paySum.code + "'>" + paySum.label + "</span></td>";
+        "<td data-label='Όνομα'><strong>" + esc(c.name) + "</strong></td>" +
+        "<td class='num-align' data-label='Ποσό'><strong>" + displayAmt + " €</strong></td>" +
+        "<td data-label='Πληρωμή'><span class='pill " + paySum.code + "'>" + paySum.label + "</span></td>";
       tbody.appendChild(tr);
     }
 
@@ -1821,7 +1921,7 @@
     var st = getStatus(found);
     if (st.code === "expired") {
       box.className = "gate-result deny";
-      box.textContent = "ΚΟΚΚΙΝΟ (" + found.name + ") — Η συνδρομή έληξε!";
+      box.textContent = "ΚΟΚΚΙΝΟ (" + found.name + ") — Έληξε στις " + formatDMY(found.expiry) + " (" + getExpiryText(found) + ")";
     } else {
       box.className = "gate-result allow";
       box.textContent = "ΑΝΟΙΓΕΙ Η ΜΠΑΡΑ — " + found.name + " (" + getPlatesText(found) + ")";
@@ -1879,17 +1979,20 @@
       shown++;
       var tr = document.createElement("tr");
       tr.innerHTML =
-        "<td><strong>" + c.name + "</strong></td>" +
-        "<td><strong>" + getPlatesText(c) + "</strong></td>" +
-        "<td><span class='pill " + st2.code + "'>" + st2.label + "</span></td>" +
-        "<td><span class='pill " + paySum.code + "'>" + paySum.label + "</span></td>" +
-        "<td><button type='button' class='sm primary' data-details-idx='" + j + "'>Στοιχεία</button></td>";
+        "<td data-label='Όνομα'><strong>" + esc(c.name) + "</strong></td>" +
+        "<td data-label='Πινακίδα'><strong>" + esc(getPlatesText(c)) + "</strong></td>" +
+        "<td data-label='Κατάσταση'><span class='pill " + st2.code + "'>" + st2.label + "</span></td>" +
+        "<td class='num-align' data-label='Λήξη'><span>" + formatDMY(c.expiry) +
+          "<div style='font-size:0.75rem;color:" + (st2.code === "expired" ? "#f87171" : "var(--muted)") + "'>" +
+          getExpiryText(c) + "</div></span></td>" +
+        "<td data-label='Πληρωμή'><span class='pill " + paySum.code + "'>" + paySum.label + "</span></td>" +
+        "<td data-label='Στοιχεία'><button type='button' class='sm primary' data-details-idx='" + j + "'>Στοιχεία</button></td>";
       tbody.appendChild(tr);
     }
 
     if (shown === 0) {
       tbody.innerHTML =
-        "<tr><td colspan='5' class='empty-state'>Δεν υπάρχουν καταχωρημένοι πελάτες ακόμα. Πάτα <strong>+ Προσθήκη Πελάτη</strong> για να προσθέσεις τον πρώτο.</td></tr>";
+        "<tr><td colspan='6' class='empty-state'>Δεν υπάρχουν καταχωρημένοι πελάτες ακόμα. Πάτα <strong>+ Προσθήκη Πελάτη</strong> για να προσθέσεις τον πρώτο.</td></tr>";
     }
   }
 
